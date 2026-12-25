@@ -1,0 +1,10 @@
+data
+node_modules
+inbound/node_modules
+inbound/.env
+inbound/tests
+inbound/evals
+.git
+test
+*.md
+.env

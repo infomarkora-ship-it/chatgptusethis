@@ -1,0 +1,12 @@
+{
+  /* Build config for the vendored InstantDM app (server/inbound). Compiles its untouched
+     source to server/inbound/dist. This file lives OUTSIDE server/inbound/ on purpose:
+     RULE 1 - never add to or edit the InstantDM app's own files. */
+  "extends": "./inbound/tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false, "outDir": "inbound/dist", "sourceMap": false,
+    "rootDir": "inbound/src",
+    "typeRoots": ["inbound/node_modules/@types"]
+  },
+  "include": ["inbound/src"]
+}

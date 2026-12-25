@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maison Setter — Live screen</title>
+<link rel="stylesheet" href="popup.css">
+<link rel="stylesheet" href="live.css">
+</head>
+<body class="full">
+<header class="head">
+  <div class="brand"><span class="mark" aria-hidden="true">MS</span><h1>Live screen</h1><span id="ver" class="tag">…</span></div>
+  <span id="state" class="chip warn">…</span>
+</header>
+<div id="live" class="sr-only" role="status" aria-live="polite"></div>
+
+<main>
+  <div class="card conn">
+    <span id="igDot" class="dot off" aria-hidden="true"></span>
+    <div class="grow"><strong id="igText">Instagram tab: checking…</strong></div>
+    <button type="button" id="launch" class="ok small">Launch</button>
+    <button type="button" id="openIg" class="ghost small">Open IG</button>
+  </div>
+  <p id="lockNote" class="banner bad" hidden></p>
+  <p id="reason" class="banner warn" hidden></p>
+
+  <div class="card now-card" id="nowCard">
+    <div class="row between">
+      <p class="note" style="margin:0">DOING RIGHT NOW</p>
+      <span id="nowScreen" class="tag accent" hidden></span>
+    </div>
+    <p id="nowPhase" class="note" style="margin:.15rem 0 0">—</p>
+    <p id="nowText" class="big">Waiting for its first move</p>
+    <div id="nowProgressWrap" hidden>
+      <div class="meter-top"><span id="nowStepLabel">Step</span><strong id="nowStepNum"></strong></div>
+      <progress id="nowBar" max="1" value="0"></progress>
+    </div>
+    <p id="nowWhy" class="note warn-note" hidden></p>
+    <p id="nowNext" class="note" hidden></p>
+    <p id="nowErr" class="banner bad" style="margin-top:.4rem" hidden></p>
+  </div>
+
+  <div class="card">
+    <div class="row between"><p class="note" style="margin:0">EVERY MOVE, NEWEST FIRST</p><span id="feedStamp" class="tag"></span></div>
+    <ol id="feed" class="log feed" aria-label="Live narration"></ol>
+  </div>
+
+  <div class="card">
+    <div class="meter-row">
+      <div class="meter-top"><span>Sent today</span><strong id="sentNum">- / -</strong></div>
+      <progress id="sentBar" max="1" value="0"></progress>
+    </div>
+    <dl class="facts">
+      <dt>Sent from this browser</dt><dd id="localText">-</dd>
+      <dt>Paused until</dt><dd id="lockText">-</dd>
+      <dt>Last server contact</dt><dd id="pulseText">-</dd>
+    </dl>
+  </div>
+
+  <div class="card">
+    <div class="row between">
+      <p class="note" style="margin:0">ACTIVITY LOG</p>
+      <span class="row"><button type="button" id="copyLog" class="ghost small">Copy</button><button type="button" id="stop" class="danger small">Stop</button><button type="button" id="go" class="ok small" hidden>Resume</button></span>
+    </div>
+    <ol id="log" class="log" aria-label="Recent activity"></ol>
+  </div>
+</main>
+
+<script src="shared.js"></script>
+<script src="live.js"></script>
+</body>
+</html>

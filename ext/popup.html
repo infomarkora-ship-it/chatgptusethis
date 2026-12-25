@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maison Setter</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header class="head">
+  <div class="brand"><span class="mark" aria-hidden="true">MS</span><h1>Maison Setter</h1><span id="ver" class="tag">…</span></div>
+  <span id="state" class="chip warn">Not paired</span>
+</header>
+<div id="live" class="sr-only" role="status" aria-live="polite"></div>
+
+<div role="tablist" aria-label="Sections" id="tabs">
+  <button role="tab" id="tab-home" aria-controls="panel-home" aria-selected="true">Home</button>
+  <button role="tab" id="tab-activity" aria-controls="panel-activity" aria-selected="false" tabindex="-1">Activity</button>
+  <button role="tab" id="tab-leads" aria-controls="panel-leads" aria-selected="false" tabindex="-1">Leads</button>
+  <button role="tab" id="tab-settings" aria-controls="panel-settings" aria-selected="false" tabindex="-1">Settings</button>
+</div>
+
+<!-- HOME -->
+<section id="panel-home" role="tabpanel" aria-labelledby="tab-home" tabindex="0">
+  <div class="card conn" id="connCard">
+    <span id="connDot" class="dot off" aria-hidden="true"></span>
+    <div class="grow"><strong id="connText">Not connected</strong><p id="connSub" class="note">Open Settings and paste the pairing code.</p></div>
+    <button type="button" id="testConn" class="ghost small">Test</button>
+  </div>
+
+  <p id="lockNote" class="banner bad" hidden></p>
+  <p id="reason" class="banner warn" hidden></p>
+  <p id="blockedNote" class="banner bad" hidden></p>
+
+  <div class="card conn" id="igCard">
+    <span id="igDot" class="dot off" aria-hidden="true"></span>
+    <div class="grow"><strong id="igText">Instagram tab: checking…</strong><p id="igSub" class="note">With the helper tabs on, its pinned Instagram tabs (inbox duty, warm-up, camp) stay open. Helper tabs off: it opens a window per task and closes it after, so "closed" between tasks is normal.</p></div>
+    <button type="button" id="openIg" class="ghost small">Open</button>
+  </div>
+
+  <div class="card now-card" id="nowCard">
+    <p class="note" style="margin:0 0 .2rem">DOING RIGHT NOW</p>
+    <p id="nowText" class="big" style="font-size:1rem">Waiting for its first move</p>
+    <p id="nowWhy" class="note warn-note" hidden></p>
+    <p id="nowNext" class="note" hidden></p>
+    <ol id="nowSteps" class="log" aria-label="What it just did" style="margin-top:.4rem"></ol>
+  </div>
+
+  <div class="card">
+    <div class="row between"><p id="acct" class="big">Not paired yet</p><span id="campaign" class="tag"></span></div>
+    <div class="meter-row">
+      <div class="meter-top"><span id="sentLabel">Sent today</span><strong id="sentNum">0 / 0</strong></div>
+      <progress id="sentBar" max="1" value="0" aria-labelledby="sentLabel"></progress>
+    </div>
+    <div class="meter-row">
+      <div class="meter-top"><span id="healthLabel">Account health</span><strong id="healthNum">-</strong></div>
+      <meter id="healthBar" min="0" max="100" low="40" high="70" optimum="100" value="0" aria-labelledby="healthLabel"></meter>
+    </div>
+    <dl class="facts">
+      <dt>Warm-up</dt><dd id="warmText">-</dd>
+      <dt>Program today</dt><dd id="planText">-</dd>
+      <dt>Today's sending hours</dt><dd id="windowText">-</dd>
+      <dt>Next inbox check</dt><dd id="inboxText">-</dd>
+      <dt>Sent from this browser</dt><dd id="localText">-</dd>
+    </dl>
+    <div id="snapshot" class="snapshot" hidden aria-label="Campaign pipeline snapshot"></div>
+    <p id="snapshotNote" class="note"></p>
+  </div>
+
+  <!-- v7 feature 11 + 20: the Stats block. Every number reads an existing storage key. -->
+  <div class="card" id="statsCard">
+    <p class="note" style="margin:0 0 .2rem">STATS</p>
+    <dl class="facts">
+      <dt>Sends today</dt><dd id="statsSends">0</dd>
+      <dt>Last hour</dt><dd id="spark" class="spark" aria-label="Sends in the last hour, one bar per 5 minutes"></dd>
+      <dt>Avg gap</dt><dd id="statsGap">-</dd>
+      <dt>Fail streak</dt><dd id="statsFail">0</dd>
+      <dt>Warnings in log</dt><dd id="statsWarn">0</dd>
+      <dt>Last warning</dt><dd id="statsLastWarn">-</dd>
+      <dt>IP guard</dt><dd id="statsIp">off</dd>
+      <dt>Browser</dt><dd id="fleetText">-</dd>
+    </dl>
+  </div>
+
+  <div class="stopbar">
+    <button type="button" id="stop" class="danger">Stop everything on this browser</button>
+    <button type="button" id="go" class="ok" hidden>Resume</button>
+  </div>
+  <div class="stopbar"><button type="button" id="launch" class="ok">Launch</button></div>
+  <div class="row">
+    <button type="button" id="syncNow" class="ghost">Check now</button>
+    <button type="button" id="inboxDebug" class="ghost">Inbox debug</button>
+    <button type="button" id="openLive" class="ghost">Live screen</button>
+    <button type="button" id="openDash" class="ghost">Open command center</button>
+  </div>
+  <!-- v7 feature 18: the keyboard commands, documented where the buttons live -->
+  <p class="note" id="kbdHelp">Keyboard: Ctrl+Shift+9 pauses this browser for an hour. Ctrl+Shift+0 is the panic stop (everything off, all Instagram tasks aborted). Both work without opening this popup.</p>
+</section>
+
+<!-- ACTIVITY -->
+<section id="panel-activity" role="tabpanel" aria-labelledby="tab-activity" tabindex="0" hidden>
+  <div class="row"><button type="button" id="copyLog" class="ghost small">Copy log</button><button type="button" id="clearLog" class="ghost small">Clear</button></div>
+  <ol id="log" class="log" aria-label="Recent activity"></ol>
+</section>
+
+<!-- LEADS -->
+<section id="panel-leads" role="tabpanel" aria-labelledby="tab-leads" tabindex="0" hidden>
+  <div class="row"><button type="button" id="refreshLeads" class="ghost small">Refresh</button><span id="leadStamp" class="note"></span></div>
+  <p id="leadSummary" class="note">No lead data yet. Press Refresh.</p>
+  <div class="row two">
+    <div><label for="leadSearch">Search</label><input id="leadSearch" type="search" autocomplete="off" placeholder="Name or @username"></div>
+    <div><label for="leadStage">Pipeline</label><select id="leadStage"><option value="">All stages</option></select></div>
+  </div>
+  <p id="leadCount" class="note" aria-live="polite"></p>
+  <ul id="leadList" class="leads" aria-label="Leads"></ul>
+</section>
+
+<!-- SETTINGS -->
+<section id="panel-settings" role="tabpanel" aria-labelledby="tab-settings" tabindex="0" hidden>
+  <form id="pairForm" novalidate class="card">
+    <h2>Connect to your command center</h2>
+    <label for="pairCode">Pairing code</label>
+    <input id="pairCode" autocomplete="off" spellcheck="false" placeholder="ms1.…" aria-describedby="pairHelp">
+    <p id="pairHelp" class="note">Command center → Sender accounts → pick the account → copy its code.</p>
+    <details>
+      <summary>Enter server and token by hand</summary>
+      <label for="server">Server address</label>
+      <input id="server" type="url" autocomplete="off" placeholder="https://your-app.up.railway.app">
+      <label for="token">Account token</label>
+      <input id="token" type="password" autocomplete="off" placeholder="acc_…">
+      <label class="check"><input type="checkbox" id="showToken"> Show token</label>
+    </details>
+    <button type="submit" id="pairBtn">Connect and test</button>
+    <p id="pairMsg" class="msg" role="alert"></p>
+    <p class="note" id="fullTabHelp">If this window closes when Chrome asks for permission, <a href="#" id="fullTab">open this page in a tab</a> and connect there.</p>
+    <!-- v7 feature 15: multi-profile guidance -->
+    <details id="multiProfileHelp">
+      <summary>Running several senders on one computer</summary>
+      <p class="note">One Chrome profile runs exactly one sender account. For the next sender: create a new Chrome profile (profile picture, top right, then Add), install this extension in that profile the same way, and pair it with that account's own pairing code. Every profile keeps its own Instagram login, its own helper tabs and its own pairing, so the senders never mix.</p>
+    </details>
+  </form>
+
+  <form id="prefsForm" novalidate class="card">
+    <h2>Safety limits</h2>
+    <p class="note">These add to the limits your server already enforces. They can only make sending slower.</p>
+    <div class="row two">
+      <div><label for="startHour">Sending starts (hour)</label><input id="startHour" type="number" min="0" max="23" inputmode="numeric"></div>
+      <div><label for="endHour">Sending stops (hour)</label><input id="endHour" type="number" min="1" max="24" inputmode="numeric"></div>
+    </div>
+    <label for="maxDms">Most messages per day from this browser</label>
+    <input id="maxDms" type="number" min="1" max="60" inputmode="numeric">
+    <label for="maxHour">Most messages per hour</label>
+    <input id="maxHour" type="number" min="1" max="12" inputmode="numeric">
+    <div class="row two">
+      <div><label for="gapMin">Shortest wait between messages (min)</label><input id="gapMin" type="number" min="2" max="60" inputmode="numeric"></div>
+      <div><label for="gapMax">Typical wait (min)</label><input id="gapMax" type="number" min="3" max="120" inputmode="numeric"></div>
+    </div>
+    <div class="row two">
+      <div><label for="replyMin">Shortest wait before a reply (min)</label><input id="replyMin" type="number" min="2" max="240" inputmode="numeric"></div>
+      <div><label for="replyMax">Longest wait (min)</label><input id="replyMax" type="number" min="3" max="480" inputmode="numeric"></div>
+    </div>
+    <label for="warmJitter">Warm-up sessions may start up to this late (min)</label>
+    <input id="warmJitter" type="number" min="0" max="120" inputmode="numeric">
+    <label class="check"><input type="checkbox" id="permTabs"> Keep the three helper tabs open (inbox duty · warm-up · camp)</label>
+    <p class="note" id="permTabsNote">Three pinned Instagram tabs stay open: one answers DMs the moment they arrive, one warms the account up, one just sits in the inbox. Uncheck to go back to a window per task.</p>
+    <h2>Message style</h2>
+    <label class="check"><input type="checkbox" id="typeRealism" checked> Type like a human (variable speed, typos it fixes itself)</label>
+    <p class="note">Turn off to use the older, simpler typing style.</p>
+    <label class="check"><input type="checkbox" id="voiceNotes"> Voice notes (experimental)</label>
+    <p class="note">When a task asks for a voice note and this is on, Chrome asks for microphone permission the first time. If the mic is refused, unsupported, or the attachment flow cannot be driven, the text message goes instead and the server falls back.</p>
+    <label class="check"><input type="checkbox" id="userDeferral" checked> Wait while I am using this browser</label>
+    <p class="note">Tasks hold off for about 45 seconds after your last mouse move or key press. Reading the inbox is never delayed.</p>
+    <h2>Display</h2>
+    <label for="size">Text size</label>
+    <select id="size"><option value="s">Small</option><option value="m">Medium</option><option value="l">Large</option><option value="xl">Extra large</option></select>
+    <label class="check"><input type="checkbox" id="contrast"> High contrast</label>
+    <button type="submit">Save settings</button>
+    <p id="prefsMsg" class="msg" role="alert"></p>
+  </form>
+
+  <!-- v7 feature 9: the IP guard (opt-in) -->
+  <div class="card">
+    <h2>IP guard</h2>
+    <p class="note">Optional. Checks this browser's public IP through api.ipify.org and tells the dashboard if it changes (new network, VPN hop). Nothing pauses on a change.</p>
+    <div class="row between">
+      <span id="ipState" class="note">Off</span>
+      <span class="row"><span id="ipChip" class="tag warn" hidden>IP changed recently</span><button type="button" id="ipBtn" class="ghost small">Enable</button></span>
+    </div>
+  </div>
+</section>
+
+<script src="shared.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

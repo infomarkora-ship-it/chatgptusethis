@@ -1,0 +1,78 @@
+{
+  "manifest_version": 3,
+  "name": "Maison Setter",
+  "version": "7.2.0",
+  "minimum_chrome_version": "111",
+  "description": "Runs one Instagram sender account in your own browser: warms it up, sends approved messages at a human pace, and stops itself the moment Instagram shows a warning. Stays linked to your Maison Setter command center in real time.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "storage",
+    "alarms",
+    "activeTab",
+    "notifications"
+  ],
+  "commands": {
+    "pause": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+9"
+      },
+      "description": "Pause 1 hour"
+    },
+    "panic": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+0"
+      },
+      "description": "Panic stop"
+    }
+  },
+  "host_permissions": [
+    "https://www.instagram.com/*"
+  ],
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Maison Setter",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.instagram.com/*"
+      ],
+      "js": [
+        "injected.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://www.instagram.com/*"
+      ],
+      "js": [
+        "screen.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_ui": {
+    "page": "popup.html",
+    "open_in_tab": true
+  }
+}

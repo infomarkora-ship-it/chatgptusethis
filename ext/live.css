@@ -1,0 +1,8 @@
+/* Maison Setter live screen — small window, always current */
+body.full { min-width: 0; max-width: none; margin: 0; padding: 0 0.7rem 1rem; }
+main { display: grid; gap: 0.6rem; padding-top: 0.7rem; }
+#nowText { min-height: 1.4em; }
+.feed { max-height: 260px; }
+.feed li { display: flex; gap: 0.45rem; }
+.feed .at { color: var(--faint); flex: none; }
+.feed li.fresh { background: var(--accent-soft); transition: background 2s ease; }
